@@ -1260,3 +1260,82 @@ body[data-theme="light"] .service-card {
 }
 
 
+
+/* =================================
+   NAVIGATION MOTION
+================================= */
+
+.nav-link {
+  position: relative;
+  transition: color .3s ease;
+}
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: -7px;
+  right: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: #d6a64c;
+
+  transition: width .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.theme-toggle {
+  transition:
+    transform .35s ease,
+    border-color .3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg);
+}
+
+
+
+/* =================================
+   MOBILE & ACCESSIBILITY
+================================= */
+
+@media (max-width: 720px) {
+
+  .motion-ready .reveal {
+    transform: translateY(18px);
+    filter: none;
+  }
+
+  .service-card:hover,
+  .portfolio-card:hover {
+    transform: translateY(-3px);
+    box-shadow: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .motion-ready .reveal {
+    opacity: 1 !important;
+  }
+
+}
+
+
