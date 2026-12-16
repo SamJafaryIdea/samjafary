@@ -18,32 +18,35 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
+
 /* ---------- Themes ---------- */
 
 body[data-theme="dark"] {
   --bg: #111214;
   --bg-soft: #17181b;
   --surface: #1d283a;
-  --border: #2b2c31;
+  --border: #344155;
 
   --text: #f2f0eb;
-  --muted: #999ba3;
+  --muted: #b8bdc8;
 
+  --accent: #d6a64c;
   --accent-ink: #17130b;
 }
 
 body[data-theme="light"] {
-  --bg: #f8f7f4;
-  --bg-soft: #efeee9;
-  --surface: #1d283a;
-  --border: #e3e1da;
+  --bg: #f4f6f9;
+  --bg-soft: #e9edf3;
+  --surface: #ffffff;
+  --border: #d8dee8;
 
-  --text: #202124;
-  --muted: #73747a;
+  --text: #1d283a;
+  --muted: #647084;
 
-  --accent: #ad7b28;
-  --accent-ink: #1d283a;
+  --accent: #986817;
+  --accent-ink: #ffffff;
 }
+
 
 /* ---------- Reset ---------- */
 
@@ -676,28 +679,29 @@ body[data-theme="light"] .icon-moon {
   letter-spacing: -.06em;
 }
 
+
 .visual-web {
-  background: linear-gradient(135deg, #303946, #697887);
+  background: linear-gradient(135deg, #1d283a, #344b69);
 }
 
 .visual-store {
-  background: linear-gradient(135deg, #34312b, #9b794b);
+  background: linear-gradient(135deg, #252b35, #8b6a3e);
 }
 
 .visual-brand {
-  background: linear-gradient(135deg, #29272e, #705675);
+  background: linear-gradient(135deg, #1d283a, #51566c);
 }
 
 .visual-cover {
-  background: linear-gradient(135deg, #303b42, #477a80);
+  background: linear-gradient(135deg, #202e43, #49627c);
 }
 
 .visual-script {
-  background: linear-gradient(135deg, #45352d, #986b4c);
+  background: linear-gradient(135deg, #292b30, #8b6a3e);
 }
 
 .visual-content {
-  background: linear-gradient(135deg, #30313c, #626a8a);
+  background: linear-gradient(135deg, #1d283a, #536477);
 }
 
 .portfolio-info {
@@ -731,11 +735,13 @@ body[data-theme="light"] .icon-moon {
 
 /* ---------- Contact ---------- */
 
+
 .contact {
   padding: 95px 0;
-
   text-align: center;
+  background: var(--surface);
 }
+
 
 .contact-inner {
   max-width: 650px;
