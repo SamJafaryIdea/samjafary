@@ -23,7 +23,7 @@
 body[data-theme="dark"] {
   --bg: #111214;
   --bg-soft: #17181b;
-  --surface: #1b1c20;
+  --surface: #1d283a;
   --border: #2b2c31;
 
   --text: #f2f0eb;
@@ -35,7 +35,7 @@ body[data-theme="dark"] {
 body[data-theme="light"] {
   --bg: #f8f7f4;
   --bg-soft: #efeee9;
-  --surface: #ffffff;
+  --surface: #1d283a;
   --border: #e3e1da;
 
   --text: #202124;
