@@ -206,6 +206,49 @@ if (!prefersReducedMotion) {
   }
 }
 
+  
+/* =================================
+   SCROLL PROGRESS BAR
+================================= */
+
+const progressBar = document.createElement("div");
+
+progressBar.className = "scroll-progress";
+progressBar.setAttribute("aria-hidden", "true");
+
+document.body.appendChild(progressBar);
+
+let progressTicking = false;
+
+function updateScrollProgress() {
+
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollableHeight > 0
+    ? window.scrollY / scrollableHeight
+    : 0;
+
+  progressBar.style.transform =
+    `scaleX(${Math.min(1, Math.max(0, progress))})`;
+
+  progressTicking = false;
+}
+
+window.addEventListener("scroll", function () {
+
+  if (!progressTicking) {
+    window.requestAnimationFrame(updateScrollProgress);
+    progressTicking = true;
+  }
+
+}, { passive: true });
+
+window.addEventListener("resize", updateScrollProgress);
+
+updateScrollProgress();
+
+
 
   /* ---------- Dynamic Footer Year ---------- */
 
