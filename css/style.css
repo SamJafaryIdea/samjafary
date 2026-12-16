@@ -282,6 +282,7 @@ body[data-theme="light"] .icon-moon {
 /* ---------- Hero ---------- */
 
 
+
 .hero {
   position: relative;
   z-index: 2;
@@ -293,7 +294,6 @@ body[data-theme="light"] .icon-moon {
 
   padding: 100px 0 80px;
 
- 
   background-image:
     linear-gradient(
       rgba(15, 15, 18, 0.35),
@@ -304,19 +304,17 @@ body[data-theme="light"] .icon-moon {
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-
+}
 
 /* نمایش در موبایل */
 @media (max-width: 768px) {
   .hero {
     min-height: 85vh;
     padding: 80px 20px;
-
     background-position: center center;
     background-size: cover;
   }
 }
-
 
 .eyebrow {
   display: inline-flex;
