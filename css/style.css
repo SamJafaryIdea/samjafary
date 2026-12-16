@@ -298,7 +298,7 @@ body[data-theme="light"] .icon-moon {
       rgba(15, 15, 18, 0.35),
       rgba(15, 15, 18, 0.55)
     ),
-    url("../assets/logo/hero-bg.jpg");
+    url("../assets/logo/hero-bg.png");
 
   background-position: center;
   background-size: cover;
