@@ -1089,3 +1089,98 @@ body[data-theme="light"] .service-card {
   border-color: #d8dee8;
 }
 
+
+/* =================================
+   CINEMATIC HERO INTRO
+================================= */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero .eyebrow,
+.hero .hero-title,
+.hero .hero-lead,
+.hero .hero-actions,
+.hero .hero-meta {
+  opacity: 0;
+  animation: heroReveal 0.9s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.hero .eyebrow {
+  animation-delay: .15s;
+}
+
+.hero .hero-title {
+  animation-delay: .3s;
+}
+
+.hero .hero-lead {
+  animation-delay: .45s;
+}
+
+.hero .hero-actions {
+  animation-delay: .6s;
+}
+
+.hero .hero-meta {
+  animation-delay: .75s;
+}
+
+
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(3px);
+
+  transition:
+    opacity .8s cubic-bezier(.22, 1, .36, 1),
+    transform .8s cubic-bezier(.22, 1, .36, 1),
+    filter .8s ease;
+}
+
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger cards */
+
+.service-card:nth-child(2),
+.portfolio-card:nth-child(2) {
+  transition-delay: .10s;
+}
+
+.service-card:nth-child(3),
+.portfolio-card:nth-child(3) {
+  transition-delay: .20s;
+}
+
+.portfolio-card:nth-child(4) {
+  transition-delay: .08s;
+}
+
+.portfolio-card:nth-child(5) {
+  transition-delay: .16s;
+}
+
+.portfolio-card:nth-child(6) {
+  transition-delay: .24s;
+}
+
+
