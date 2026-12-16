@@ -1184,3 +1184,79 @@ body[data-theme="light"] .service-card {
 }
 
 
+
+
+/* =================================
+   PREMIUM CARD HOVER
+================================= */
+
+.service-card,
+.portfolio-card {
+  transition:
+    transform .4s cubic-bezier(.22, 1, .36, 1),
+    border-color .35s ease,
+    box-shadow .4s ease;
+}
+
+.service-card:hover,
+.portfolio-card:hover {
+  transform: translateY(-7px);
+  border-color: #d6a64c;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, .16),
+    0 0 18px rgba(214, 166, 76, .07);
+}
+
+.portfolio-visual {
+  transition: background-size .5s ease;
+}
+
+.portfolio-card .visual-symbol {
+  transition:
+    transform .5s cubic-bezier(.22, 1, .36, 1),
+    color .4s ease;
+}
+
+.portfolio-card:hover .visual-symbol {
+  transform: scale(1.13);
+  color: #d6a64c;
+}
+
+.portfolio-visual::before,
+.portfolio-visual::after {
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.portfolio-card:hover .portfolio-visual::before {
+  transform: translate(-10px, 10px) scale(1.12);
+}
+
+.portfolio-card:hover .portfolio-visual::after {
+  transform: translate(10px, -10px) scale(1.12);
+}
+
+
+/* =================================
+   SCROLL PROGRESS
+================================= */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 9999;
+
+  width: 100%;
+  height: 3px;
+
+  background: #d6a64c;
+
+  transform: scaleX(0);
+  transform-origin: right center;
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+
