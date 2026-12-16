@@ -1022,3 +1022,70 @@ body[data-theme="light"] .icon-moon {
   }
 
 }
+
+/* ---------- Fixed Hero Colors ---------- */
+
+.hero {
+  --bg: #111214;
+  --bg-soft: #17181b;
+  --surface: #1d283a;
+  --border: rgba(255, 255, 255, 0.18);
+
+  --text: #f2f0eb;
+  --muted: #b8bdc8;
+
+  --accent: #d6a64c;
+  --accent-ink: #17130b;
+
+  color: #f2f0eb;
+}
+
+.hero .hero-title {
+  color: #f2f0eb;
+}
+
+.hero .hero-lead,
+.hero .hero-meta,
+.hero .eyebrow {
+  color: #b8bdc8;
+}
+
+.hero .btn-ghost {
+  color: #f2f0eb;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero .btn-primary {
+  background: #d6a64c;
+  color: #17130b;
+}
+
+/* ---------- Light Theme Navy Sections ---------- */
+
+body[data-theme="light"] .about,
+body[data-theme="light"] .portfolio,
+body[data-theme="light"] .contact {
+  background: #1d283a;
+  color: #f2f0eb;
+
+  --text: #f2f0eb;
+  --muted: #b8bdc8;
+  --border: #3a485e;
+  --accent: #d6a64c;
+  --surface: #26364f;
+  --accent-ink: #17130b;
+}
+
+/* Cards inside navy sections */
+body[data-theme="light"] .portfolio-card {
+  background: #26364f;
+  border-color: #3a485e;
+}
+
+/* Keep service cards bright */
+body[data-theme="light"] .service-card {
+  background: #ffffff;
+  color: #1d283a;
+  border-color: #d8dee8;
+}
+
