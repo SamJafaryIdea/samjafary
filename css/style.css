@@ -281,13 +281,40 @@ body[data-theme="light"] .icon-moon {
 
 /* ---------- Hero ---------- */
 
+
 .hero {
-  padding: 125px 0 100px;
+  position: relative;
+  z-index: 2;
+
+  min-height: calc(100vh - 68px);
+
+  display: flex;
+  align-items: center;
+
+  padding: 100px 0 80px;
+
+  background-image:
+    linear-gradient(
+      rgba(15, 15, 18, 0.35),
+      rgba(15, 15, 18, 0.55)
+    ),
+url("assets/logo/hero-bg.jpg")
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
-.hero-inner {
-  max-width: var(--container);
+/* نمایش در موبایل */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 85vh;
+    padding: 80px 20px;
+
+    background-position: center center;
+    background-size: cover;
+  }
 }
+
 
 .eyebrow {
   display: inline-flex;
