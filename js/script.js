@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
 
@@ -9,17 +10,7 @@
 
   const STORAGE_KEY = "sam-portfolio-theme";
 
-  /* ---------- Theme: Dark / Light ---------- */
-
-  function applyTheme(theme) {
-    body.setAttribute("data-theme", theme);
-
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch (error) {
-      // Storage may be unavailable.
-    }
-  }
+  /* ---------- Theme ---------- */
 
   function getPreferredTheme() {
     try {
@@ -29,14 +20,29 @@
         return savedTheme;
       }
     } catch (error) {
-      // Continue with system preference.
+      // Storage may be unavailable.
     }
 
-    const prefersLight =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches;
+    return "dark";
+  }
 
-    return prefersLight ? "light" : "dark";
+  function applyTheme(theme) {
+    body.setAttribute("data-theme", theme);
+
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark"
+          ? "تغییر به حالت روشن"
+          : "تغییر به حالت تاریک"
+      );
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch (error) {
+      // Continue without saving.
+    }
   }
 
   applyTheme(getPreferredTheme());
@@ -48,7 +54,6 @@
       applyTheme(currentTheme === "dark" ? "light" : "dark");
     });
   }
-
 
   /* ---------- Mobile Navigation ---------- */
 
@@ -65,9 +70,11 @@
   function toggleMenu() {
     if (!mainNav || !menuToggle) return;
 
-    const isOpen = mainNav.classList.toggle("is-open");
+    const isOpen = !mainNav.classList.contains("is-open");
 
+    mainNav.classList.toggle("is-open", isOpen);
     menuToggle.classList.toggle("is-open", isOpen);
+
     menuToggle.setAttribute("aria-expanded", String(isOpen));
 
     menuToggle.setAttribute(
@@ -77,6 +84,7 @@
   }
 
   if (menuToggle && mainNav) {
+
     menuToggle.addEventListener("click", toggleMenu);
 
     mainNav.querySelectorAll(".nav-link").forEach(function (link) {
@@ -104,8 +112,8 @@
         closeMenu();
       }
     });
-  }
 
+  }
 
   /* ---------- Portfolio Filters ---------- */
 
@@ -113,18 +121,22 @@
   const portfolioCards = document.querySelectorAll(".portfolio-card");
 
   filterButtons.forEach(function (button) {
+
     button.addEventListener("click", function () {
+
       const selectedFilter = button.dataset.filter;
 
-      // Update active filter.
       filterButtons.forEach(function (item) {
-        item.classList.remove("is-active");
+
+        const isActive = item === button;
+
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+
       });
 
-      button.classList.add("is-active");
-
-      // Filter portfolio cards.
       portfolioCards.forEach(function (card) {
+
         const category = card.dataset.category;
 
         const shouldShow =
@@ -133,49 +145,11 @@
 
         card.classList.toggle("is-hidden", !shouldShow);
 
-        if (shouldShow) {
-          card.classList.add("is-visible");
-        }
       });
+
     });
+
   });
-
-
-  /* ---------- Scroll Reveal ---------- */
-
-  const revealElements = document.querySelectorAll(
-    ".section-block, .service-card, .portfolio-card, .process-item"
-  );
-
-  const reducedMotion = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if ("IntersectionObserver" in window && !reducedMotion) {
-    const observer = new IntersectionObserver(
-      function (entries, currentObserver) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -35px 0px"
-      }
-    );
-
-    revealElements.forEach(function (element) {
-      observer.observe(element);
-    });
-
-  } else {
-    revealElements.forEach(function (element) {
-      element.classList.add("is-visible");
-    });
-  }
-
 
   /* ---------- Dynamic Footer Year ---------- */
 
@@ -186,10 +160,5 @@
       new Date().getFullYear()
     );
   }
-
-
-  /* ---------- Enable JavaScript Styles ---------- */
-
-  document.documentElement.classList.add("js");
 
 })();
