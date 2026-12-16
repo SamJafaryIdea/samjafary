@@ -151,6 +151,62 @@
 
   });
 
+  
+/* =================================
+   SCROLL REVEAL SYSTEM
+================================= */
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!prefersReducedMotion) {
+
+  const revealElements = document.querySelectorAll(
+    ".about-grid > div, .section-head, " +
+    ".service-card, .portfolio-card, " +
+    ".contact-inner, .contact-link"
+  );
+
+  document.body.classList.add("motion-ready");
+
+  revealElements.forEach(function (element) {
+    element.classList.add("reveal");
+  });
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -45px 0px"
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(function (element) {
+      element.classList.add("is-visible");
+    });
+
+  }
+}
+
+
   /* ---------- Dynamic Footer Year ---------- */
 
   const currentYear = document.getElementById("currentYear");
